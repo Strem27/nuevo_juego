@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Código Nexus — Aprende a programar restaurando la estación</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-label="Código Nexus">
+          <span>⚡ CÓDIGO NEXUS</span>
+        </div>
+        <span id="header-level-badge" class="brand-badge">Sector 1 · Nivel 1</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="total-stars-pill" class="stars-pill" title="Estrellas obtenidas">★ 0 / 60</span>
+        <button id="btn-map" class="btn" type="button" aria-label="Abrir mapa de sectores y niveles">Mapa</button>
+        <button id="btn-tutorial" class="btn" type="button" aria-label="Ver guía del concepto actual">Guía</button>
+        <button id="btn-speed" class="btn" type="button" aria-label="Cambiar velocidad de animación">Velocidad: 1x</button>
+        <button id="btn-mute" class="btn" type="button" aria-pressed="false" aria-label="Silenciar o activar sonido">Sonido: On</button>
+      </div>
+    </header>
+
+    <div id="mobile-view-tabs" class="mobile-view-bar" role="tablist" aria-label="Vista en móvil">
+      <button type="button" class="mobile-tab is-active" data-view="split" role="tab" aria-selected="true">◫ Dividida</button>
+      <button type="button" class="mobile-tab" data-view="stage" role="tab" aria-selected="false">🎮 Escenario</button>
+      <button type="button" class="mobile-tab" data-view="editor" role="tab" aria-selected="false">💻 Código</button>
+    </div>
+
+    <main id="workspace" class="workspace" data-mobile-view="split">
+      <!-- Panel Izquierdo: Escenario Isométrico -->
+      <section class="stage-pane" aria-label="Escenario de simulación">
+        <div class="stage-header">
+          <div class="mission-info">
+            <div class="mission-title-row">
+              <h1 id="mission-title">Cargando nivel...</h1>
+              <button id="btn-toggle-story" class="btn btn-compact mobile-only" type="button" aria-expanded="true">Ocultar info</button>
+            </div>
+            <p id="mission-story" class="mission-story"></p>
+            <p id="mission-objective" class="mission-objective"></p>
+          </div>
+          <div id="scenario-bar" class="scenario-bar" aria-label="Escenarios de prueba"></div>
+        </div>
+
+        <div class="stage-canvas-wrap">
+          <canvas id="stage-canvas" aria-label="Vista isométrica de la estación espacial"></canvas>
+
+          <div id="victory-overlay" class="stage-overlay" hidden>
+            <div class="victory-card" role="dialog" aria-labelledby="victory-heading">
+              <h2 id="victory-heading" style="margin:0;color:var(--neon-emerald);">¡Sector Restaurado!</h2>
+              <div id="victory-stars" class="victory-stars" aria-label="Calificación">★★★</div>
+              <p id="victory-summary" style="margin:0;color:var(--text-secondary);font-size:0.9rem;"></p>
+              <div id="victory-criteria" class="star-criteria" style="justify-content:center;margin-top:10px;"></div>
+              <div class="victory-actions">
+                <button id="btn-replay-level" class="btn" type="button">Repetir</button>
+                <button id="btn-next-level" class="btn btn-primary" type="button">Siguiente nivel →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <div class="legend-items">
+            <span class="legend-dot"><span class="dot dot-meta"></span>Meta</span>
+            <span class="legend-dot"><span class="dot dot-node"></span>Nodo (activar)</span>
+            <span class="legend-dot"><span class="dot dot-crystal"></span>Cristal extra</span>
+            <span class="legend-dot"><span class="dot dot-obstacle"></span>Obstáculo</span>
+          </div>
+          <div id="robot-status" aria-live="polite">R-09 listo</div>
+        </div>
+      </section>
+
+      <!-- Panel Derecho: Editor y Controles -->
+      <section class="editor-pane" aria-label="Editor de código JavaScript">
+        <div id="commands-bar" class="commands-bar" aria-label="Comandos disponibles"></div>
+
+        <div class="editor-header">
+          <span>Editor JS<span class="desktop-shortcuts"> · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> ejecutar · <kbd>F10</kbd> paso</span></span>
+          <span id="line-counter" class="line-counter">Líneas: 0</span>
+        </div>
+
+        <div class="code-editor-container">
+          <div id="editor-gutter" class="editor-gutter" aria-hidden="true"></div>
+          <div class="editor-surface">
+            <div id="editor-lines-bg" class="editor-lines-bg" aria-hidden="true"></div>
+            <label for="code-input" class="sr-only">Código JavaScript para el robot</label>
+            <textarea
+              id="code-input"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="// Escribe tu código aquí..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="controls-left">
+            <button id="btn-run" class="btn btn-primary" type="button">▶ Ejecutar</button>
+            <button id="btn-step" class="btn btn-step" type="button">⏭ Paso a paso</button>
+            <button id="btn-stop" class="btn btn-danger" type="button" disabled>■ Detener</button>
+            <button id="btn-reset" class="btn" type="button">↺ Reiniciar</button>
+          </div>
+          <div class="controls-right">
+            <button id="btn-hint" class="btn btn-amber" type="button">💡 Pista (0/3)</button>
+          </div>
+        </div>
+
+        <div id="feedback-panel" class="feedback-panel" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Mapa de Niveles -->
+  <div id="map-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+      <div class="modal-header">
+        <h2 id="map-modal-title">Mapa de la Estación Nexus-7</h2>
+        <button id="btn-close-map" class="btn" type="button" aria-label="Cerrar mapa">Cerrar ✕</button>
+      </div>
+      <div id="map-sectors-container" class="sector-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Tutorial -->
+  <div id="tutorial-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+      <div class="modal-header">
+        <h2 id="tutorial-title">Nuevo Concepto</h2>
+        <button id="btn-close-tutorial" class="btn btn-primary" type="button">¡Entendido!</button>
+      </div>
+      <p id="tutorial-subtitle" style="margin:0 0 8px;color:var(--neon-blue);font-weight:600;"></p>
+      <p id="tutorial-body" style="margin:0 0 12px;color:var(--text-secondary);"></p>
+      <pre id="tutorial-example" class="tutorial-code"></pre>
+    </div>
+  </div>
+
+  <!-- Scripts en orden sin servidor (compatible con file://) -->
+  <script defer src="js/namespace.js"></script>
+  <script defer src="js/core/error_translator.js"></script>
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/core/audio.js"></script>
+  <script defer src="js/engine/lexer.js"></script>
+  <script defer src="js/engine/parser.js"></script>
+  <script defer src="js/engine/interpreter.js"></script>
+  <script defer src="js/engine/simulation.js"></script>
+  <script defer src="js/render/isometric.js"></script>
+  <script defer src="js/render/particles.js"></script>
+  <script defer src="js/render/renderer.js"></script>
+  <script defer src="js/data/tutorials.js"></script>
+  <script defer src="js/data/levels.js"></script>
+  <script defer src="js/ui/editor.js"></script>
+  <script defer src="js/ui/map_modal.js"></script>
+  <script defer src="js/ui/hud.js"></script>
+  <script defer src="js/ui/app.js"></script>
+</body>
+</html>
